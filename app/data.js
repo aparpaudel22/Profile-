@@ -30,7 +30,7 @@ export const projects = [
     description:
       "A machine-learning system that analyzes heart-sound audio features to explore cardiovascular disease detection and improve access to screening in underserved and remote areas. Models were evaluated using the Yaseen dataset. The application includes a Python backend, MySQL database, and an HTML, CSS, and JavaScript interface.",
     tools: ["Python", "Audio analysis", "MySQL", "HTML", "CSS", "JavaScript"],
-    repo: "",
+    repo: "https://github.com/aparpaudel22/Heart_Sound_Analysis",
   },
   {
     title: "Panchase Online",
