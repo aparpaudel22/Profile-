@@ -378,7 +378,7 @@ export default function HomePage() {
               ))}
               <div className="contact-row">
                 <span>CV</span>
-                <a href={profile.cv} download="myCV.pdf">Download my CV ↓</a>
+                <a href={profile.cv} download="myCv.pdf">Download my CV ↓</a>
               </div>
             </Reveal>
           </div>
