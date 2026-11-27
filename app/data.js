@@ -8,7 +8,7 @@ export const profile = {
   facebook: "https://www.facebook.com/apar.paudel.7",
   instagram: "https://www.instagram.com/__apar.paudel/",
   photo: "/images/profile.jpg",
-  cv: "/myCV.pdf",
+  cv: "/myCv.pdf",
   certificate1: "/CODEIT Course.pdf",
   certificate2: "/EEC SENTI.pdf",
 };
