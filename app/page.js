@@ -20,7 +20,7 @@ const roles = [
   "Frontend Developer",
   "Applied ML Explorer",
   "Security-minded Builder",
-  "Computer Engineering Student",
+  "Computer Engineer",
 ];
 
 const categoryOrder = ["Frontend", "Backend", "AI/ML", "Game", "Other"];
@@ -67,7 +67,7 @@ export default function HomePage() {
 
       <header className="site-header">
         <a className="brand" href="#home">
-          <span>/</span>ap<span className="brand-dot">.</span>
+          <span>अपार पौडेल</span><span className="brand-dot"> ।</span>
         </a>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
@@ -101,7 +101,7 @@ export default function HomePage() {
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow">
                 <span className="status-dot" />
-                SYSTEM ONLINE · COMPUTER ENGINEERING · POKHARA, NEPAL
+                SYSTEM ONLINE · COMPUTER ENGINEER · POKHARA, NEPAL
               </p>
 
               <h1 className="glitch" data-text={profile.name}>{profile.name}</h1>
@@ -111,9 +111,7 @@ export default function HomePage() {
               </p>
 
               <p className="hero-description">
-                Undergraduate Computer Engineering student at {profile.college}.
-                I enjoy making useful interfaces, learning through projects, and
-                exploring how technology works beneath the surface.
+                Graduate Computer Engineer with a passion for building useful interfaces, learning through hands-on projects, and exploring how technology works beneath the surface. I enjoy turning ideas into practical solutions, continuously expanding my technical skills, and creating technology that makes a difference.
               </p>
 
               <div className="hero-actions">
@@ -151,7 +149,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-bottom">
-            <span>COMPUTER ENGINEERING STUDENT</span>
+            <span>COMPUTER ENGINEER</span>
             <a href="#about">SCROLL TO EXPLORE ↓</a>
           </div>
         </section>
@@ -181,9 +179,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal className="about-copy" delay={150}>
               <p className="about-lead">
-                I’m an undergraduate Computer Engineering student at {profile.college}.
-                My projects have taken me from building web interfaces to exploring
-                machine learning and working with real data.
+                I'm a Graduate Computer Engineer with experience spanning web development, machine learning, and data-driven projects. My work reflects a passion for building practical solutions, exploring emerging technologies, and applying engineering concepts to solve real-world problems.
               </p>
               <p>
                 I like work that balances a clear user experience with thoughtful
@@ -191,7 +187,7 @@ export default function HomePage() {
                 and make time to explore new ideas.
               </p>
               <div className="detail-list">
-                <div><span>STUDYING</span><strong>Computer Engineering</strong></div>
+                <div><span>QUALIFICATION</span><strong>Computer Engineering Graduate</strong></div>
                 <div><span>COLLEGE</span><strong>{profile.college}</strong></div>
                 <div><span>BASED IN</span><strong>{profile.location}</strong></div>
               </div>
@@ -384,7 +380,7 @@ export default function HomePage() {
           </div>
 
           <footer className="site-footer">
-            <a className="brand" href="#home"><span>/</span> ap<span className="brand-dot">.</span></a>
+            <a className="brand" href="#home"><span>अपार पौडेल</span><span className="brand-dot"> ।</span></a>
             <span>©2026 Apar Paudel | 🕸️Every thread tells a story. </span>
             <a href="#home">↑</a>
           </footer>
