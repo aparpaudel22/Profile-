@@ -77,7 +77,7 @@ export default function HomePage() {
           <a href="#certificates" onClick={close}>Certificates</a>
           <a href="#play" onClick={close}>Play</a>
           <a href="#contact" onClick={close}>Contact</a>
-          <a className="nav-cv" href={profile.cv} download="Apar-Paudel_CV.pdf">My CV ↓</a>
+          <a className="nav-cv" href={profile.cv} download="Apar_Paudel_CV.pdf">My CV ↓</a>
         </nav>
 
         <button
@@ -116,7 +116,7 @@ export default function HomePage() {
 
               <div className="hero-actions">
                 <a className="button button-solid" href="#projects">Explore my work <span>↘</span></a>
-                <a className="button button-outline" href={profile.cv} download="myCV.pdf">Download CV <span>↓</span></a>
+                <a className="button button-outline" href={profile.cv} download="Apar_Paudel_CV.pdf">Download CV <span>↓</span></a>
               </div>
 
               <div className="terminal">
@@ -373,7 +373,7 @@ export default function HomePage() {
               ))}
               <div className="contact-row">
                 <span>CV</span>
-                <a href={profile.cv} download="Apar-Paudel_CV.pdf">Download my CV ↓</a>
+                <a href={profile.cv} download="Apar_Paudel_CV.pdf">Download my CV ↓</a>
               </div>
             </Reveal>
           </div>
