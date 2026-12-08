@@ -111,7 +111,7 @@ export default function HomePage() {
               </p>
 
               <p className="hero-description">
-                Computer Engineer with a passion for building useful interfaces, learning through hands-on projects, and exploring how technology works beneath the surface. I enjoy turning ideas into practical solutions, continuously expanding my technical skills, and creating technology that makes a difference.
+                Passionate about building intuitive interfaces, developing practical solutions, and exploring emerging technologies. Driven by continuous learning, hands-on innovation, and creating meaningful technological impact.
               </p>
 
               <div className="hero-actions">
@@ -178,7 +178,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal className="about-copy" delay={150}>
               <p className="about-lead">
-                I'm a Computer Engineer with experience spanning web development, machine learning, and data-driven projects. My work reflects a passion for building practical solutions, exploring emerging technologies, and applying engineering concepts to solve real-world problems.
+                I am a Computer Engineer with a strong foundation in web development, machine learning, and data-driven solutions. Passionate about technology and innovation, I enjoy designing and developing practical, scalable solutions that address real-world challenges. My work combines engineering principles, analytical thinking, and continuous exploration of emerging technologies to transform ideas into meaningful outcomes.
               </p>
               <p>
                 I like work that balances a clear user experience with thoughtful
