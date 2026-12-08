@@ -817,16 +817,47 @@ export default function SwingGame() {
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // scrolling grid
-      ctx.strokeStyle = "rgba(0,229,255,.07)";
-      ctx.lineWidth = 1;
-      const gx = -((g.camX * 0.6) % 36);
-      for (let x = gx; x < w; x += 36) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      // Small twinkling stars, drifting subtly with the distant skyline.
+      const starHash = (n) => {
+        const v = Math.sin(n * 127.1 + 39.7) * 43758.5453;
+        return v - Math.floor(v);
+      };
+      const starOffset = (g.camX * 0.08) % 48;
+      const firstStar = Math.floor((g.camX * 0.08) / 48) - 1;
+      for (let i = firstStar; i < firstStar + Math.ceil(w / 48) + 3; i++) {
+        const starX = i * 48 - starOffset + starHash(i + 1) * 30;
+        const starY = 12 + starHash(i + 2) * Math.max(20, h * 0.43);
+        const twinkle = 0.35 + (Math.sin(g.frame * 0.075 + i * 2.1) + 1) * 0.3;
+        const radius = 0.65 + starHash(i + 3) * 0.75;
+        ctx.globalAlpha = twinkle;
+        ctx.fillStyle = "#dcecff";
+        ctx.beginPath();
+        ctx.arc(starX, starY, radius, 0, Math.PI * 2);
+        ctx.fill();
+        if (radius > 1.15) {
+          ctx.globalAlpha = twinkle * 0.35;
+          ctx.fillRect(starX - 2.5, starY - 0.35, 5, 0.7);
+          ctx.fillRect(starX - 0.35, starY - 2.5, 0.7, 5);
+        }
       }
-      for (let y = 0; y < h; y += 36) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
+      ctx.globalAlpha = 1;
+
+      // Small moon with a soft halo in the upper-right sky.
+      const moonX = w * 0.82;
+      const moonY = Math.max(30, h * 0.17);
+      ctx.save();
+      ctx.shadowColor = "rgba(190,220,255,.55)";
+      ctx.shadowBlur = 15;
+      ctx.fillStyle = "#e7efff";
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#080f20";
+      ctx.beginPath();
+      ctx.arc(moonX + 4.5, moonY - 3, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
 
       // Procedural night-time city skyline with layered parallax buildings
       // Deterministic values keep building shapes and window lights stable as the camera moves.
