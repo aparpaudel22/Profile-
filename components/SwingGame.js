@@ -828,15 +828,101 @@ export default function SwingGame() {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // parallax skyline
-      const par = g.camX * 0.35;
-      ctx.fillStyle = "rgba(20,36,70,.8)";
-      const first = Math.floor(par / 46);
-      for (let i = -1; i < w / 46 + 2; i++) {
-        const idx = first + i;
-        const bh = 40 + ((((idx * 7919) % 13) + 13) % 13) * 9;
-        ctx.fillRect(idx * 46 - par, h - bh, 40, bh);
-      }
+      // Procedural night-time city skyline with layered parallax buildings
+      // Deterministic values keep building shapes and window lights stable as the camera moves.
+      const skylineHash = (n, seed = 0) => {
+        const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453;
+        return v - Math.floor(v);
+      };
+
+      const drawSkylineLayer = (parallax, cellWidth, baseY, maxHeight, seed, near) => {
+        const offset = g.camX * parallax;
+        const first = Math.floor(offset / cellWidth) - 1;
+        const last = Math.ceil((offset + w) / cellWidth) + 1;
+
+        for (let i = first; i <= last; i++) {
+          const rand = (n) => skylineHash(n, seed);
+          const buildingWidth = cellWidth * (0.68 + rand(i + 1) * 0.25);
+          const x = i * cellWidth - offset + (cellWidth - buildingWidth) / 2;
+          const height = maxHeight * (0.42 + rand(i + 2) * 0.58);
+          const top = baseY - height;
+          const shade = Math.floor(15 + rand(i + 3) * 17);
+
+          // Building body and subtle glass gradient
+          const facade = ctx.createLinearGradient(x, top, x + buildingWidth, baseY);
+          facade.addColorStop(0, `rgb(${shade},${shade + 8},${shade + 25})`);
+          facade.addColorStop(0.55, `rgb(${shade + 3},${shade + 12},${shade + 32})`);
+          facade.addColorStop(1, `rgb(${Math.max(8, shade - 5)},${shade},${shade + 20})`);
+          ctx.fillStyle = facade;
+          ctx.fillRect(x, top, buildingWidth, height);
+
+          // Roofline, side edge and a few architectural setbacks
+          ctx.fillStyle = near ? "rgba(93,133,180,.22)" : "rgba(93,133,180,.13)";
+          ctx.fillRect(x, top, buildingWidth, 2);
+          ctx.fillRect(x + buildingWidth - 2, top, 2, height);
+          if (rand(i + 4) > 0.48) {
+            const crownW = buildingWidth * (0.3 + rand(i + 5) * 0.35);
+            const crownH = 7 + rand(i + 6) * 16;
+            ctx.fillStyle = `rgba(18,32,57,${near ? 0.95 : 0.8})`;
+            ctx.fillRect(x + (buildingWidth - crownW) / 2, top - crownH, crownW, crownH);
+          }
+          if (rand(i + 7) > 0.72) {
+            ctx.strokeStyle = "rgba(111,159,205,.42)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x + buildingWidth * 0.5, top - 15);
+            ctx.lineTo(x + buildingWidth * 0.5, top);
+            ctx.stroke();
+            ctx.fillStyle = "rgba(255,85,85,.7)";
+            ctx.fillRect(x + buildingWidth * 0.5 - 1, top - 16, 2, 2);
+          }
+
+          // Repeating window grid with a stable mix of warm lit and dark windows
+          const columns = Math.max(2, Math.floor(buildingWidth / (near ? 12 : 15)));
+          const rows = Math.max(2, Math.floor((height - 15) / (near ? 17 : 20)));
+          const padX = 6;
+          const usableW = buildingWidth - padX * 2;
+          const windowW = Math.min(5, usableW / columns * 0.48);
+          const windowH = near ? 7 : 6;
+          for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < columns; col++) {
+              const light = rand(i * 997 + row * 71 + col * 19 + seed * 13);
+              if (light < (near ? 0.48 : 0.3)) continue;
+              const wx = x + padX + col * (usableW / columns) + 2;
+              const wy = top + 12 + row * (near ? 17 : 20);
+              if (wy + windowH > baseY - 5) continue;
+              ctx.fillStyle = light > 0.91
+                ? "rgba(120,211,255,.82)"
+                : `rgba(255, ${near ? 190 : 174}, ${near ? 105 : 85}, ${near ? 0.72 : 0.48})`;
+              ctx.fillRect(wx, wy, windowW, windowH);
+            }
+          }
+
+          // Occasional illuminated rooftop signage and vertical facade accents
+          if (near && rand(i + 8) > 0.76) {
+            ctx.fillStyle = "rgba(255,190,105,.7)";
+            ctx.shadowColor = "#ffb45e";
+            ctx.shadowBlur = 8;
+            ctx.fillRect(x + buildingWidth * 0.25, top + 5, buildingWidth * 0.5, 2);
+            ctx.shadowBlur = 0;
+          }
+          if (near && rand(i + 9) > 0.55) {
+            ctx.fillStyle = "rgba(74,151,205,.18)";
+            ctx.fillRect(x + buildingWidth * 0.12, top + 4, 1, height - 8);
+          }
+        }
+      };
+
+      // Distant towers sit higher and move more slowly; foreground buildings add depth.
+      drawSkylineLayer(0.18, 82, h - 8, h * 0.48, 2, false);
+      drawSkylineLayer(0.36, 112, h + 2, h * 0.68, 7, true);
+
+      // Soft horizon haze gives the city a subtle nighttime glow.
+      const cityGlow = ctx.createLinearGradient(0, h * 0.48, 0, h);
+      cityGlow.addColorStop(0, "rgba(16,45,83,0)");
+      cityGlow.addColorStop(1, "rgba(18,39,70,.22)");
+      ctx.fillStyle = cityGlow;
+      ctx.fillRect(0, h * 0.48, w, h * 0.52);
 
       const sx = (x) => x - g.camX;
 
