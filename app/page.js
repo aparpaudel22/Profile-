@@ -149,7 +149,6 @@ export default function HomePage() {
           </div>
 
           <div className="hero-bottom">
-            <span>COMPUTER ENGINEER</span>
             <a href="#about">SCROLL TO EXPLORE ↓</a>
           </div>
         </section>
