@@ -876,7 +876,17 @@ h2 em {
 
 }
 
-.game-canvas { display: block; width: 100%; height: 340px; margin-top: 17px; border: 1px solid var(--line); background: #070d18; touch-action: none; cursor: crosshair; }
+.game-canvas {
+  display: block; 
+  width: 100%;
+  height: 340px;
+  margin-top: 17px;
+  border: 1px solid var(--line);
+  background-color: #070d18;
+  background-image: none !important;
+  touch-action: none;
+  cursor: crosshair;
+}
 
 .game-status, .audio-status { min-height: 21px; color: var(--muted); font-size: 12px; }
 

@@ -817,47 +817,61 @@ export default function SwingGame() {
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Small twinkling stars, drifting subtly with the distant skyline.
-      const starHash = (n) => {
-        const v = Math.sin(n * 127.1 + 39.7) * 43758.5453;
-        return v - Math.floor(v);
-      };
-      const starOffset = (g.camX * 0.08) % 48;
-      const firstStar = Math.floor((g.camX * 0.08) / 48) - 1;
-      for (let i = firstStar; i < firstStar + Math.ceil(w / 48) + 3; i++) {
-        const starX = i * 48 - starOffset + starHash(i + 1) * 30;
-        const starY = 12 + starHash(i + 2) * Math.max(20, h * 0.43);
-        const twinkle = 0.35 + (Math.sin(g.frame * 0.075 + i * 2.1) + 1) * 0.3;
-        const radius = 0.65 + starHash(i + 3) * 0.75;
-        ctx.globalAlpha = twinkle;
-        ctx.fillStyle = "#dcecff";
-        ctx.beginPath();
-        ctx.arc(starX, starY, radius, 0, Math.PI * 2);
-        ctx.fill();
-        if (radius > 1.15) {
-          ctx.globalAlpha = twinkle * 0.35;
-          ctx.fillRect(starX - 2.5, starY - 0.35, 5, 0.7);
-          ctx.fillRect(starX - 0.35, starY - 2.5, 0.7, 5);
-        }
-      }
-      ctx.globalAlpha = 1;
+      // Clearly visible twinkling stars, drawn above the city and overlay.
+const starHash = (n) => {
+  const v = Math.sin(n * 127.1 + 39.7) * 43758.5453;
+  return v - Math.floor(v);
+};
 
-      // Small moon with a soft halo in the upper-right sky.
-      const moonX = w * 0.82;
-      const moonY = Math.max(30, h * 0.17);
-      ctx.save();
-      ctx.shadowColor = "rgba(190,220,255,.55)";
-      ctx.shadowBlur = 15;
-      ctx.fillStyle = "#e7efff";
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#080f20";
-      ctx.beginPath();
-      ctx.arc(moonX + 4.5, moonY - 3, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+const starOffset = (g.camX * 0.08) % 48;
+const firstStar = Math.floor((g.camX * 0.08) / 48) - 1;
+
+for (
+  let i = firstStar;
+  i < firstStar + Math.ceil(w / 48) + 3;
+  i++
+) {
+  const starX = i * 48 - starOffset + starHash(i + 1) * 30;
+  const starY = 12 + starHash(i + 2) * Math.max(20, h * 0.43);
+  const twinkle =
+    0.65 + (Math.sin(g.frame * 0.075 + i * 2.1) + 1) * 0.17;
+  const radius = 1 + starHash(i + 3) * 1.1;
+
+  ctx.globalAlpha = twinkle;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(starX, starY, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (radius > 1.5) {
+    ctx.globalAlpha = twinkle * 0.65;
+    ctx.fillRect(starX - 3, starY - 0.5, 6, 1);
+    ctx.fillRect(starX - 0.5, starY - 3, 1, 6);
+  }
+}
+
+// Visible crescent moon above the skyline and start-screen overlay.
+ctx.globalAlpha = 1;
+const moonX = w * 0.82;
+const moonY = Math.max(30, h * 0.17);
+
+ctx.save();
+
+ctx.shadowColor = "rgba(190,220,255,.8)";
+ctx.shadowBlur = 22;
+ctx.fillStyle = "#f4f7ff";
+ctx.beginPath();
+ctx.arc(moonX, moonY, 12, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.shadowBlur = 0;
+ctx.fillStyle = "#050914";
+ctx.beginPath();
+ctx.arc(moonX + 6, moonY - 5, 10.5, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.restore();
+ctx.globalAlpha = 1;
 
       // Procedural night-time city skyline with layered parallax buildings
       // Deterministic values keep building shapes and window lights stable as the camera moves.
@@ -1034,6 +1048,14 @@ export default function SwingGame() {
       }
     }
 
+    function ambientLoop() {
+  if (!g.running) {
+    g.frame += 1;
+    draw();
+    g.raf = requestAnimationFrame(ambientLoop);
+  }
+}
+
     function loop() {
       if (!g.running) return;
       if (step()) {
@@ -1051,9 +1073,11 @@ export default function SwingGame() {
       canvas.height = Math.round(b.height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (!g.running) {
-        reset();
-        draw();
-      }
+  reset();
+  draw();
+  cancelAnimationFrame(g.raf);
+  g.raf = requestAnimationFrame(ambientLoop);
+}
     }
 
     g.press = press;
